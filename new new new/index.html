@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GramPulse - Your Farming Friend</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="material-icons-round">agriculture</span>
+                <h1>GramPulse</h1>
+            </div>
+            <div class="lang-switch">
+                <button class="active">EN</button>
+                <button>हिन्दी</button>
+                <button>தமிழ்</button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <main id="main-content">
+            <!-- Default View: Dashboard -->
+            <section id="dashboard" class="active-view">
+                <div class="greeting-card">
+                    <h2>Namaste, Farmer!</h2>
+                    <p id="date-display">--</p>
+                    <div class="weather-summary">
+                        <span class="material-icons-round weather-icon">wb_sunny</span>
+                        <div>
+                            <span class="temp">--°C</span>
+                            <span class="condition">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-card" onclick="app.navigateTo('crops')">
+                        <span class="material-icons-round">psychology_alt</span>
+                        <span>Crop Advice</span>
+                    </button>
+                    <button class="action-card" onclick="app.navigateTo('water')">
+                        <span class="material-icons-round">water_drop</span>
+                        <span>Water Level</span>
+                    </button>
+                    <button class="action-card" onclick="app.navigateTo('schemes')">
+                        <span class="material-icons-round">policy</span>
+                        <span>Schemes</span>
+                    </button>
+                </div>
+
+                <!-- Chat/Response Area -->
+                <div id="chat-interface" class="chat-interface">
+                    <div id="chat-history" class="chat-history">
+                        <div class="message bot-message">
+                            Namaste! I am GramPulse. How can I help your farm today?
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weather View -->
+            <section id="weather" class="hidden-view">
+                <h2>Weather Forecast</h2>
+                <div id="weather-content">
+                    <!-- Dynamic weather content -->
+                </div>
+            </section>
+
+            <!-- Crops View -->
+            <section id="crops" class="hidden-view">
+                <h2>Crop Suggestions</h2>
+                <div id="crop-content">
+                    <p>Select your season and soil type to get advice.</p>
+                </div>
+            </section>
+
+            <!-- Water View -->
+            <section id="water" class="hidden-view">
+                <h2>Water & Irrigation</h2>
+                <div id="water-content">
+                    <p>Check water requirements for your crops.</p>
+                </div>
+            </section>
+
+            <!-- Schemes View -->
+            <section id="schemes" class="hidden-view">
+                <h2>Government Schemes</h2>
+                <div id="schemes-content">
+                    <p>Latest schemes for you.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating Mic Button -->
+        <div class="mic-container">
+            <button id="mic-btn" class="mic-btn">
+                <span class="material-icons-round">mic</span>
+            </button>
+            <div class="mic-wave hidden"></div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="app.navigateTo('dashboard')">
+                <span class="material-icons-round">home</span>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="app.navigateTo('weather')">
+                <span class="material-icons-round">cloud</span>
+                <span>Weather</span>
+            </button>
+            <button class="nav-item-spacer"></button> <!-- Spacer for Mic -->
+            <button class="nav-item" onclick="app.navigateTo('crops')">
+                <span class="material-icons-round">grass</span>
+                <span>Crops</span>
+            </button>
+            <button class="nav-item" onclick="app.navigateTo('schemes')">
+                <span class="material-icons-round">campaign</span>
+                <span>Schemes</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
