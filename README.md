@@ -24,3 +24,7 @@ Then open <http://localhost:8000> in a browser. Serving over localhost allows th
 ## Prototype limitations
 
 The weather and agriculture information is local sample data. The microphone, language switching, and assistant responses are simulated in the current JavaScript; they do not provide live speech recognition, translation, or AI-backed answers.
+
+## Soil-aware crop filtering
+
+The crop view now lets users filter the sample recommendations by loamy, clay, sandy, or black soil. This helps visitors compare the existing local sample data without implying that the prototype uses live soil or weather readings.

@@ -507,3 +507,32 @@ main {
     font-size: 0.95rem;
     color: #455A64;
 }
+.filter-label {
+    display: block;
+    margin: 18px 0 7px;
+    color: #53665b;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.soil-filter {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 14px;
+    border: 1px solid #dce8df;
+    border-radius: 12px;
+    background: #fff;
+    color: #20352a;
+    font: inherit;
+}
+
+.soil-filter:focus-visible {
+    outline: 3px solid #a7d8b8;
+    outline-offset: 2px;
+}
+
+.empty-filter {
+    padding: 18px;
+    color: #64746a;
+    text-align: center;
+}

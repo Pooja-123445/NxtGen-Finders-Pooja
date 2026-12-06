@@ -33,6 +33,8 @@ const app = {
                 app.setLanguage(e.target.innerText);
             });
         });
+
+        document.getElementById('soil-filter').addEventListener('change', app.renderCrops);
     },
 
     updateDate: () => {
@@ -98,9 +100,17 @@ const app = {
         const container = document.getElementById('crop-content');
         if (!container) return;
 
-        // Simple card list for now
+        const selectedSoil = document.getElementById('soil-filter').value.toLowerCase();
+        const matchingCrops = GRAM_DATA.crops.filter(crop =>
+            selectedSoil === 'all' || crop.soil.toLowerCase() === selectedSoil
+        );
+        if (matchingCrops.length === 0) {
+            container.innerHTML = '<p class="empty-filter">No sample crops match this soil type.</p>';
+            return;
+        }
+
         let html = '<div class="card-list">';
-        GRAM_DATA.crops.forEach(crop => {
+        matchingCrops.forEach(crop => {
             html += `
                 <div class="data-card">
                     <div class="card-icon">${crop.image}</div>
